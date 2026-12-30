@@ -1,6 +1,7 @@
 import axios from "axios";
 
 // Runtime API base resolved from build-time VITE_API_URL or same-origin /api proxy
+// VITE_API_URL should be set to: https://your-backend-domain.com/api
 export const BASE_URL = import.meta.env.VITE_API_URL || "/api";
 
 // Strictly in-memory store slug selector for dev/preview mode (never persisted in localStorage or window)
