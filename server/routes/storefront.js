@@ -19,8 +19,8 @@ const validateInquiry = [
 // Public active storefront directory for platform storefront discovery
 router.get("/stores", ctrl.getPublicStores);
 
-// Server-resolved public storefront metadata (fails closed on missing, unknown, or suspended tenants)
-router.get("/config", requireTenantContext, ctrl.getPublicConfig);
+// Server-resolved public storefront metadata (optional tenant, returns null if no tenant configured)
+router.get("/config", resolveOptionalTenantContext, ctrl.getPublicConfig);
 
 // Persisted partner or storefront contact inquiry (scoped to store when resolved, else platform)
 router.post("/inquiries", resolveOptionalTenantContext, validateInquiry, validate, ctrl.submitInquiry);

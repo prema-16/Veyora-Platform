@@ -74,9 +74,14 @@ function PublicLayout() {
 
 // ── Requires resolved active pharmacy storefront ──────────────
 function StorefrontRoute() {
+  const { pathname } = useLocation();
   const { tenant, tenantError } = useTenantBrand();
-  if (tenantError) return <TenantUnavailable error={tenantError} />;
-  if (!tenant.isConfigured) return <TenantUnavailable mode="unconfigured" />;
+  
+  // Allow homepage and static pages even without tenant configuration
+  const allowWithoutTenant = ['/', '/about', '/contact'].includes(pathname);
+  
+  if (tenantError && !allowWithoutTenant) return <TenantUnavailable error={tenantError} />;
+  if (!tenant.isConfigured && !allowWithoutTenant) return <TenantUnavailable mode="unconfigured" />;
   return <Outlet />;
 }
 

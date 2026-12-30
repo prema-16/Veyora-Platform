@@ -79,6 +79,15 @@ exports.submitInquiry = async (req, res, next) => {
 exports.getPublicConfig = async (req, res) => {
   const store = req.store;
 
+  // If no tenant is configured, return a minimal response
+  if (!store) {
+    return res.json({
+      success: true,
+      store: null,
+      message: "No pharmacy tenant configured for this host"
+    });
+  }
+
   return res.json({
     success: true,
     store: {
